@@ -87,3 +87,12 @@ def test_search_with_no_routes_is_empty_not_failed(browser):
 
     assert result is not None
     assert not (result.tec_aar_adr or result.loa_rules or result.real_world)
+
+
+def test_button_with_nothing_to_show_is_not_waited_on(browser, capsys):
+    result = _search(
+        browser, "<h1>Real World Routes</h1><button>Show Infrequent Routes (0)</button>"
+    )
+
+    assert result is not None
+    assert "Timeout" not in capsys.readouterr().out

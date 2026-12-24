@@ -106,9 +106,13 @@ def _find_tables_after_h1(page: Page, h1_text: str) -> list:
 
 
 def _click_and_wait(page: Page, button_text: str, selector: str) -> None:
-    """Click a toggle button, if the page has it, and wait for more matches of selector."""
+    """Click a toggle button and wait for more matches of selector.
+
+    Does nothing if the page lacks the button or its label ends in "(0)", which
+    means it has nothing more to show.
+    """
     button = page.locator("button", has_text=button_text)
-    if button.count() == 0:
+    if button.count() == 0 or "(0)" in button.first.inner_text():
         return
 
     before = page.locator(selector).count()
